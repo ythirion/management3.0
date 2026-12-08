@@ -1,0 +1,985 @@
+/*
+ * Composants propres à l'atelier facilitation, avec les variables Signal.
+ * Canevas 1280 × 720. Aucune couleur hors variables (--bg, --fg, --muted, --hl, --onhl, --line).
+ */
+
+/* Couverture : titre long, sur deux lignes */
+.gc-cover h1.long {
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+/* Minuteur d'activité */
+.timer {
+  display: inline-flex;
+  align-items: stretch;
+  border: 4px solid var(--line);
+  font-family: var(--font);
+}
+.timer button {
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.timer__time {
+  padding: 4px 16px;
+  font-size: 40px !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.timer__label {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-left: 4px solid var(--line);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.timer__reset {
+  padding: 0 14px;
+  border-left: 4px solid var(--line) !important;
+  font-size: 22px !important;
+}
+.timer.is-running .timer__time,
+.timer.is-done {
+  background: var(--hl);
+}
+.timer.is-running .timer__time,
+.timer.is-done button,
+.timer.is-done .timer__label {
+  color: var(--onhl);
+}
+.timer.is-done {
+  border-color: var(--onhl);
+}
+
+/* Minuteur en haut à droite de la slide */
+.slidev-layout .timer--corner {
+  position: absolute;
+  top: 44px;
+  right: 64px;
+}
+
+/* Grille de cartes, nombre de colonnes réglable */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 20px;
+}
+.cards .box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cards .box h3 {
+  margin: 0;
+}
+.slidev-layout .cards .box p {
+  max-width: none;
+  font-size: 18px;
+}
+.cards .box img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-top: auto;
+  background: #fff;
+}
+.cards--tight .box {
+  padding: 14px 16px;
+}
+.cards--tight .box h3 {
+  font-size: 20px;
+}
+.slidev-layout .cards--tight .box p {
+  font-size: 16px;
+}
+
+/* Étiquette de carte : durée, catégorie */
+.tag {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Contenu à gauche, visuel à droite */
+.side {
+  display: grid;
+  grid-template-columns: 1fr var(--side, 340px);
+  gap: 40px;
+  align-items: start;
+}
+.side__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  border: 4px solid var(--line);
+  background: #fff;
+}
+.side__caption {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Étapes numérotées 01, 02, 03 */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 12px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  max-width: none;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+.steps .dur {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 2px solid var(--line);
+}
+
+/* La question de l'activité, en grand */
+.slidev-layout .ask {
+  max-width: none;
+  margin: 0;
+  padding: 18px 22px;
+  background: var(--hl);
+  color: var(--onhl);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.slidev-layout .ask + .ask {
+  margin-top: 12px;
+}
+
+/* Déroulé de l'atelier */
+.agenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin-top: 10px;
+}
+.agenda__item {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 2px solid var(--line);
+  font-size: 21px;
+  line-height: 1.25;
+}
+.agenda__num {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+.agenda__title strong {
+  display: block;
+}
+.agenda__title small {
+  font-size: 15px;
+}
+.agenda__dur {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.agenda__item.is-live .agenda__dur {
+  background: var(--hl);
+  color: var(--onhl);
+  padding: 0 6px;
+}
+
+/* Deux colonnes qui se répondent (processus / contenu) */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 4px solid var(--line);
+}
+.duo > div {
+  padding: 24px 26px;
+}
+.duo > div + div {
+  border-left: 4px solid var(--line);
+}
+.duo .figure {
+  font-size: 44px;
+  margin: 6px 0 12px;
+  white-space: normal;
+}
+.duo ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 19px;
+}
+
+/* Le diamant de la facilitation (Sam Kaner) */
+.diamond {
+  position: relative;
+}
+.diamond__img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: fill;
+}
+.diamond__labels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 0 7%;
+  color: #0A0A0A;
+  font-size: 24px;
+  font-weight: 700;
+}
+.diamond__labels small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.diamond__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Modes de décision, du plus rapide au plus inclusif */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 4px solid var(--line);
+}
+.modes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px;
+}
+.modes > div + div {
+  border-left: 4px solid var(--line);
+}
+.modes > div.is-key {
+  background: var(--hl);
+  color: var(--onhl);
+}
+.modes h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.slidev-layout .modes p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.slidev-layout .modes p.q {
+  font-weight: 700;
+  font-size: 16px;
+}
+.modes__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Échelle de 1 à 10, le 5 a disparu */
+.scale {
+  display: flex;
+  border: 4px solid var(--line);
+  width: fit-content;
+}
+.scale span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 26px;
+  font-weight: 700;
+  border-right: 4px solid var(--line);
+}
+.scale span:last-child {
+  border-right: 0;
+}
+.scale span.is-gone {
+  color: transparent;
+  background: repeating-linear-gradient(135deg, var(--fg) 0 3px, transparent 3px 10px);
+}
+
+/* Sujets apportés, en chips larges */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.topics span {
+  padding: 10px 16px;
+  border: 3px solid var(--line);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Petites mentions sous une carte ou une image */
+.slidev-layout p.hint {
+  max-width: none;
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Tableau dont la première colonne est du texte courant */
+.grid-table--plain td:first-child {
+  font-family: var(--font);
+}
+
+/* Le diamant en situation : une colonne par étape */
+.story {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 4px solid var(--line);
+}
+.story__diamond {
+  grid-column: 2 / 5;
+  display: block;
+  width: 100%;
+  height: 70px;
+  object-fit: fill;
+  margin: 12px 0 0;
+}
+.story > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 16px;
+  border-top: 4px solid var(--line);
+}
+.story > div:nth-of-type(n + 2) {
+  border-left: 4px solid var(--line);
+}
+.story > div:first-of-type {
+  grid-column: 1;
+}
+.story > div.is-key {
+  background: var(--hl);
+  color: var(--onhl);
+}
+.slidev-layout .story p {
+  margin: 0;
+  max-width: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+
+/* Ce que veut dire l'étape, avant ce qui s'est passé */
+.slidev-layout .story p.story__rule {
+  padding-bottom: 8px;
+  border-bottom: 2px solid currentColor;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.slidev-layout .story p {
+  font-size: 15px;
+}
+.story__diamond {
+  height: 56px !important;
+}
+
+/* Les quatre piliers, avec une icône chacun */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.pillars .box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+}
+.pillars svg {
+  width: 72px;
+  height: 72px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pillars h3 {
+  margin: 0;
+  font-size: 28px;
+}
+.slidev-layout .pillars .box p {
+  font-size: 19px;
+}
+
+/*
+ * Post-its : seule exception à la palette Signal, pour rester fidèle au mur.
+ * Texte toujours noir : contraste ≥ 7:1 sur chaque teinte.
+ */
+.postit {
+  --pi: #FFE066;
+  padding: 12px 14px;
+  background: var(--pi);
+  color: #0A0A0A;
+  border: 2px solid #0A0A0A;
+  box-shadow: 4px 5px 0 rgba(10, 10, 10, 0.18);
+  transform: rotate(var(--r, 0deg));
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.postit--pink { --pi: #FFA8D5; }
+.postit--blue { --pi: #74C0FC; }
+.postit--green { --pi: #8CE99A; }
+.postit--orange { --pi: #FFA94D; }
+.postit h3 {
+  margin: 0 0 8px;
+  color: #0A0A0A;
+  font-size: 22px;
+}
+.slidev-layout .postit p {
+  margin: 0;
+  max-width: none;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.postit--lg {
+  min-height: 190px;
+  padding: 20px 20px;
+}
+.postit--sm {
+  padding: 8px 10px;
+  font-size: 15px;
+  box-shadow: 2px 3px 0 rgba(10, 10, 10, 0.18);
+}
+
+/* Quatre grands post-its côte à côte */
+.postits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+/* Un mur de post-its en vrac */
+.wall {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 26px;
+  padding: 26px;
+  border: 4px solid var(--line);
+}
+.wall .postit {
+  display: flex;
+  align-items: flex-end;
+  min-height: 92px;
+  font-size: 20px;
+}
+
+/* Exemple de mur : objectif en haut, trois colonnes */
+.board {
+  border: 4px solid var(--line);
+}
+.board__goal {
+  padding: 10px 14px;
+  border-bottom: 4px solid var(--line);
+  background: var(--hl);
+  color: var(--onhl);
+  font-size: 17px;
+  font-weight: 700;
+}
+.board__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 300px;
+}
+.board__cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 10px;
+}
+.board__cols > div + div {
+  border-left: 2px dashed var(--line);
+}
+.board__col {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Échelle de coaching : le canevas à gauche, les consignes à droite */
+.echelle {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.echelle h1 {
+  font-size: 40px;
+}
+.sheet {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  height: 580px;
+  border: 6px solid var(--line);
+  background: var(--bg);
+}
+.sheet__name {
+  padding: 6px 12px;
+  border-bottom: 6px solid var(--line);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.sheet__top {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 6px solid var(--line);
+}
+.sheet__bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sheet__bottom > div + div {
+  border-left: 6px solid var(--line);
+}
+.sheet__zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sheet__ladder {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sheet__ladder text {
+  fill: var(--fg);
+  stroke: none;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+.sheet__mark-bg {
+  fill: var(--hl);
+  stroke: none;
+}
+.sheet__mark {
+  stroke: #0A0A0A;
+  stroke-width: 5;
+}
+.sheet__lines {
+  flex: 1;
+  background: repeating-linear-gradient(transparent 0 26px, var(--muted) 26px 27px);
+  opacity: 0.5;
+}
+.sheet__icons {
+  display: flex;
+  gap: 8px;
+}
+.sheet__icons svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sheet__icons svg text {
+  fill: var(--fg);
+  stroke: none;
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.sheet__icons svg.sheet__feet {
+  fill: var(--fg);
+  stroke: none;
+}
+.echelle h1 {
+  font-size: 36px;
+  margin-bottom: 0.2em;
+}
+.echelle .steps {
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+.echelle .steps li {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.sheet {
+  height: 560px;
+}
+.slidev-layout p.echelle__def {
+  margin: 0 0 6px;
+  padding-left: 14px;
+  border-left: 6px solid var(--fg);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.echelle .steps li {
+  font-size: 18px;
+}
+.echelle .timer {
+  position: absolute;
+  bottom: 96px;
+}
+
+/* Apparition au clic : fondu et léger glissement vers le haut */
+.slidev-vclick-target {
+  transition: opacity 0.35s ease, translate 0.35s ease;
+}
+.slidev-vclick-hidden {
+  opacity: 0 !important;
+  translate: 0 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slidev-vclick-hidden {
+    translate: none;
+  }
+}
+
+/* Couverture : image agrandie */
+.slidev-layout.gc-cover {
+  grid-template-columns: 540px 1fr;
+  gap: 56px;
+}
+.gc-cover .media {
+  width: 540px;
+  max-height: 580px;
+}
+
+/* Icônes des modes de décision */
+.modes svg {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ROTI : l'échelle de 1 à 5 */
+.roti {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 4px solid var(--line);
+}
+.roti > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 12px;
+  align-items: center;
+  padding: 12px 14px;
+}
+.roti > div + div {
+  border-left: 4px solid var(--line);
+}
+.roti > div.is-key {
+  background: var(--hl);
+  color: var(--onhl);
+}
+.roti__num {
+  grid-row: span 2;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+.roti strong {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.slidev-layout .roti p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.roti__run {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+.roti__run .steps {
+  margin: 0;
+  gap: 6px;
+}
+.roti__run .steps li {
+  font-size: 19px;
+}
+.slidev-layout .roti + .ask {
+  margin-top: 22px;
+}
+
+/* Icône dessinée dans une carte, à la place d'une illustration */
+.cards .box svg.card-icon {
+  display: block;
+  width: 100%;
+  height: 200px;
+  margin-top: auto;
+  padding: 30px 16px;
+  box-sizing: border-box;
+  background: #fff;
+  fill: none;
+  stroke: #0A0A0A;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.card-icon .fill-hl {
+  fill: var(--hl);
+}
+.card-icon .fill-bg {
+  fill: #fff;
+}
+.card-icon text {
+  fill: #0A0A0A;
+  stroke: none;
+  font-family: var(--font);
+  font-size: 26px;
+  font-weight: 700;
+}
+.cards .box svg.card-icon--tall {
+  padding: 16px;
+}
+
+/* Ressources de fin : trois colonnes de liens */
+.refs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 4px solid var(--line);
+}
+.refs > div {
+  padding: 18px 20px;
+}
+.refs > div + div {
+  border-left: 4px solid var(--line);
+}
+.refs h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+.refs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.slidev-layout .refs li {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.refs li small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.slidev-layout .source a {
+  color: inherit;
+}
+
+/* Canevas de préparation : titre plus compact pour laisser la place au canevas */
+.canvas-slide h1 {
+  font-size: 36px;
+  margin-bottom: 0.5em;
+}
+.canvas-slide .source {
+  margin-top: 14px;
+}
+
+/* Mosaïque de photos d'ateliers (floutées) */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 0.8fr;
+  grid-template-rows: 190px 190px;
+  grid-template-areas:
+    "salle table paper lego"
+    "mur mur tableau lego";
+  gap: 12px;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid var(--line);
+}
+
+/* Faciliter à distance */
+.remote-tips {
+  margin: 10px 0 14px;
+  padding-left: 1.1em;
+}
+.slidev-layout .remote-tips li {
+  font-size: 19px;
+  margin: 4px 0;
+}
+.remote-visuals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.remote-visuals .side__img {
+  max-height: 300px;
+}
+.remote-visuals .side__img + .side__img {
+  max-height: 170px;
+  object-fit: cover;
+}
+
+/* Mention de licence */
+.slidev-layout p.license {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.license img {
+  display: block;
+}
+.remote h1 {
+  font-size: 40px;
+}
+.slidev-layout .remote-tips li {
+  list-style: disc;
+}
+.slidev-layout p.remote-video {
+  font-size: 20px;
+  font-weight: 600;
+  max-width: none;
+}
+
+/*
+ * Écueils : couleur dédiée (rose post-it) pour les parties qui traitent un écueil.
+ * Texte toujours noir sur le rose : contraste ≥ 7:1.
+ */
+:root {
+  --ecueil: #FFA8D5;
+  --onecueil: #0A0A0A;
+}
+.grid-table tr.is-key td {
+  background: var(--hl);
+  color: var(--onhl);
+  font-weight: 700;
+}
+.grid-table tr.is-key td small {
+  color: var(--onhl);
+}
+.gc-section--ecueil .num-box {
+  background: var(--ecueil);
+  color: var(--onecueil);
+}
+.ecueil-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  background: var(--ecueil);
+  color: var(--onecueil);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ecueils {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.ecueils > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 250px;
+  padding: 18px;
+  background: var(--ecueil);
+  color: var(--onecueil);
+  border: 4px solid var(--line);
+}
+.ecueils__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--onecueil);
+  color: var(--ecueil);
+  font-size: 30px;
+  font-weight: 800;
+}
+.slidev-layout p.ecueils__quote {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ecueils__part {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 2px solid var(--onecueil);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.mark.mark--ecueil {
+  background: var(--ecueil);
+  color: var(--onecueil);
+}
